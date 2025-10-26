@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Check Python Version') {
+            steps {
+                echo 'Checking Python installation...'
+                sh 'python3 --version || python --version'
+            }
+        }
+
+        stage('Install Python & Flask') {
+            steps {
+                echo 'Installing Python and Flask...'
+                // Update package list (for Linux systems)
+                sh '''
+                sudo apt-get update -y
+                sudo apt-get install -y python3 python3-pip
+                pip3 install flask
+                '''
+            }
+        }
+
+        stage('Verify Flask Installation') {
+            steps {
+                echo 'Verifying Flask installation...'
+                sh 'python3 -m flask --version'
+            }
+        }
+
+        stage('Run Flask App') {
+            steps {
+                echo 'Running Flask application...'
+                // Make sure your app.py exists in your repo
+                sh 'python3 app.py &'
+            }
+        }
+    }
+}
